@@ -2,13 +2,15 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
 
 const lang: Lang = getLangFromUrl(Astro.url);
 const guides = await getCollection('guides');
 
 function lh(path: string): string {
-  if (lang === 'en') return `${path}${path.includes('?') ? '&' : '?'}lang=en`;
-  return path;
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
 }
 ---
 

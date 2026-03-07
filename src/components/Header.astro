@@ -1,30 +1,31 @@
 ---
 import { t, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const otherLang = lang === 'en' ? 'zh' : 'en';
 
-function localizedHref(path: string): string {
-  if (lang === 'en') return `${path}${path.includes('?') ? '&' : '?'}lang=en`;
-  return path;
+function lh(path: string): string {
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
 }
 ---
 
 <header class="site-header">
-  <a class="brand" href={localizedHref('/')}>
+  <a class="brand" href={lh('/')}>
     <span class="brand-mark">RI</span>
     <span>RoboIndex</span>
   </a>
 
   <nav class="site-nav">
-    <a href={localizedHref('/papers/')}>{t(lang, 'navPapers')}</a>
-    <a href={localizedHref('/guides/')}>{t(lang, 'navGuides')}</a>
-    <a href={localizedHref('/contribute/')}>{t(lang, 'navContribute')}</a>
-    <a href={localizedHref('/about/')}>{t(lang, 'navAbout')}</a>
+    <a href={lh('/papers/')}>{t(lang, 'navPapers')}</a>
+    <a href={lh('/guides/')}>{t(lang, 'navGuides')}</a>
+    <a href={lh('/contribute/')}>{t(lang, 'navContribute')}</a>
+    <a href={lh('/about/')}>{t(lang, 'navAbout')}</a>
   </nav>
 
   <div class="header-actions">

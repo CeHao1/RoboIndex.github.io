@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PaperCard from '@/components/PaperCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
 
 const lang: Lang = getLangFromUrl(Astro.url);
 
@@ -14,8 +15,9 @@ const latestPapers = allPapers
 const allGuides = await getCollection('guides');
 
 function lh(path: string): string {
-  if (lang === 'en') return `${path}${path.includes('?') ? '&' : '?'}lang=en`;
-  return path;
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
 }
 ---
 
@@ -116,17 +118,16 @@ function lh(path: string): string {
     </div>
   </section>
 
-  <script>
-    const input = document.getElementById('hero-search-input') as HTMLInputElement;
+  <script define:vars={{ basePath: '/RoboIndex.github.io' }}>
+    const input = document.getElementById('hero-search-input');
     if (input) {
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && input.value.trim()) {
           const params = new URLSearchParams(window.location.search);
           const lang = params.get('lang');
-          const base = '/papers/';
           const q = `?q=${encodeURIComponent(input.value.trim())}`;
           const langParam = lang === 'en' ? '&lang=en' : '';
-          window.location.href = base + q + langParam;
+          window.location.href = basePath + '/papers/' + q + langParam;
         }
       });
     }

@@ -1,5 +1,6 @@
 ---
 import { t, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
 
 interface Props {
   lang: Lang;
@@ -7,9 +8,10 @@ interface Props {
 
 const { lang } = Astro.props;
 
-function localizedHref(path: string): string {
-  if (lang === 'en') return `${path}${path.includes('?') ? '&' : '?'}lang=en`;
-  return path;
+function lh(path: string): string {
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
 }
 ---
 
@@ -20,10 +22,10 @@ function localizedHref(path: string): string {
   </div>
 
   <div class="footer-links">
-    <a href={localizedHref('/papers/')}>{t(lang, 'navPapers')}</a>
-    <a href={localizedHref('/guides/')}>{t(lang, 'navGuides')}</a>
-    <a href={localizedHref('/contribute/')}>{t(lang, 'navContribute')}</a>
-    <a href="https://github.com/RoboIndex/RoboIndex.github.io" target="_blank" rel="noreferrer">GitHub</a>
+    <a href={lh('/papers/')}>{t(lang, 'navPapers')}</a>
+    <a href={lh('/guides/')}>{t(lang, 'navGuides')}</a>
+    <a href={lh('/contribute/')}>{t(lang, 'navContribute')}</a>
+    <a href="https://github.com/fly-pigTH/RoboIndex.github.io" target="_blank" rel="noreferrer">GitHub</a>
   </div>
 
   <p class="footer-credit">{t(lang, 'footerCredit')}</p>

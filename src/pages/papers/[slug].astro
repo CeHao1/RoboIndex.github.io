@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PaperCard from '@/components/PaperCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
 
 export async function getStaticPaths() {
   const papers = await getCollection('papers');
@@ -17,8 +18,9 @@ const lang: Lang = getLangFromUrl(Astro.url);
 const d = paper.data;
 
 function lh(path: string): string {
-  if (lang === 'en') return `${path}${path.includes('?') ? '&' : '?'}lang=en`;
-  return path;
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
 }
 
 // Related papers: same venue or overlapping tags
@@ -93,9 +95,9 @@ const related = allPapers
   {(d.preview_video || d.preview_image) && (
     <section class="paper-media reveal" style="margin-top: 26px;">
       {d.preview_video ? (
-        <video src={d.preview_video} controls muted loop playsinline poster={d.preview_image}></video>
+        <video src={base(d.preview_video)} controls muted loop playsinline poster={d.preview_image ? base(d.preview_image) : undefined}></video>
       ) : d.preview_image ? (
-        <img src={d.preview_image} alt={`${d.title} preview`} />
+        <img src={base(d.preview_image)} alt={`${d.title} preview`} />
       ) : null}
     </section>
   )}

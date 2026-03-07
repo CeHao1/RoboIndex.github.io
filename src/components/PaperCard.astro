@@ -1,4 +1,6 @@
 ---
+import { base } from '@/utils/base';
+
 interface Props {
   slug: string;
   title: string;
@@ -12,15 +14,16 @@ interface Props {
 }
 
 const { slug, title, venue, year, abstract, tags, preview_image, preview_video, lang } = Astro.props;
-const href = lang === 'en' ? `/papers/${slug}/?lang=en` : `/papers/${slug}/`;
+const paperBase = base(`/papers/${slug}/`);
+const href = lang === 'en' ? `${paperBase}?lang=en` : paperBase;
 ---
 
 <a class="paper-card" href={href}>
   <div class="paper-card-cover">
     {preview_video ? (
-      <video src={preview_video} autoplay muted loop playsinline poster={preview_image}></video>
+      <video src={base(preview_video)} autoplay muted loop playsinline poster={preview_image ? base(preview_image) : undefined}></video>
     ) : preview_image ? (
-      <img src={preview_image} alt={`${title} preview`} loading="lazy" />
+      <img src={base(preview_image)} alt={`${title} preview`} loading="lazy" />
     ) : null}
     <span class="paper-card-badge">{venue} {year}</span>
   </div>
