@@ -323,12 +323,14 @@ img, video { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px;
   text-align: center;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.92);
   font-family: "Space Grotesk", sans-serif;
+  background: linear-gradient(145deg, #0f766e 0%, #1a4a5e 50%, #2b9f92 100%);
 }
 
 .paper-media .og-preview {

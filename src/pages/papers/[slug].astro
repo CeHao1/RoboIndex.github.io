@@ -101,13 +101,29 @@ const related = allPapers
     const hasMedia = d.preview_video || d.preview_image || ogImage;
     return hasMedia ? (
       <section class="paper-media reveal" style="margin-top: 26px;">
-        {d.preview_video ? (
-          <video src={base(d.preview_video)} controls muted loop playsinline poster={d.preview_image ? base(d.preview_image) : undefined}></video>
-        ) : d.preview_image ? (
-          <img src={base(d.preview_image)} alt={`${d.title} preview`} />
-        ) : ogImage ? (
-          <img src={ogImage} alt={`${d.title} preview`} class="og-preview" />
-        ) : null}
+        {d.preview_video && (
+          <video
+            src={base(d.preview_video)}
+            controls muted loop playsinline
+            poster={d.preview_image ? base(d.preview_image) : undefined}
+            onerror="this.style.display='none'"
+          ></video>
+        )}
+        {!d.preview_video && d.preview_image && (
+          <img
+            src={base(d.preview_image)}
+            alt={`${d.title} preview`}
+            onerror="this.style.display='none'"
+          />
+        )}
+        {!d.preview_video && !d.preview_image && ogImage && (
+          <img
+            src={ogImage}
+            alt={`${d.title} preview`}
+            class="og-preview"
+            onerror="this.style.display='none'"
+          />
+        )}
       </section>
     ) : null;
   })()}

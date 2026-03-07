@@ -50,6 +50,21 @@ const htmlLang = lang === 'en' ? 'en' : 'zh-CN';
       { threshold: 0.12 }
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Robust media error handling: if video stalls or fails, show fallback
+    document.querySelectorAll('.paper-card-cover video').forEach((video) => {
+      const el = video as HTMLVideoElement;
+      const showFallback = () => {
+        el.style.display = 'none';
+        const fb = el.closest('.paper-card-cover')?.querySelector('.paper-card-fallback') as HTMLElement | null;
+        if (fb) fb.style.display = 'flex';
+      };
+      el.addEventListener('error', showFallback);
+      // If video hasn't started loading after 4s, show fallback
+      setTimeout(() => {
+        if (el.readyState === 0 && el.style.display !== 'none') showFallback();
+      }, 4000);
+    });
   </script>
 </body>
 </html>

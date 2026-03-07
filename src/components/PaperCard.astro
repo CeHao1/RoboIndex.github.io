@@ -30,17 +30,35 @@ if (!preview_image && !preview_video && repo) {
 
 <a class="paper-card" href={href}>
   <div class="paper-card-cover">
-    {preview_video ? (
-      <video src={base(preview_video)} autoplay muted loop playsinline poster={preview_image ? base(preview_image) : undefined}></video>
-    ) : preview_image ? (
-      <img src={base(preview_image)} alt={`${title} preview`} loading="lazy" />
-    ) : ogImage ? (
-      <img src={ogImage} alt={`${title} preview`} loading="lazy" class="og-preview" />
-    ) : (
-      <div class="paper-card-fallback">
-        <span>{title}</span>
-      </div>
+    {preview_video && (
+      <video
+        src={base(preview_video)}
+        autoplay muted loop playsinline
+        poster={preview_image ? base(preview_image) : undefined}
+        oncanplay="this.dataset.ok='1'"
+        onerror="this.style.display='none';this.parentElement.querySelector('.paper-card-fallback').style.display='flex'"
+      ></video>
     )}
+    {!preview_video && preview_image && (
+      <img
+        src={base(preview_image)}
+        alt={`${title} preview`}
+        loading="lazy"
+        onerror="this.style.display='none';this.parentElement.querySelector('.paper-card-fallback').style.display='flex'"
+      />
+    )}
+    {!preview_video && !preview_image && ogImage && (
+      <img
+        src={ogImage}
+        alt={`${title} preview`}
+        loading="lazy"
+        class="og-preview"
+        onerror="this.style.display='none';this.parentElement.querySelector('.paper-card-fallback').style.display='flex'"
+      />
+    )}
+    <div class="paper-card-fallback" style={preview_video || preview_image || ogImage ? 'display:none' : undefined}>
+      <span>{title}</span>
+    </div>
     <span class="paper-card-badge">{venue} {year}</span>
   </div>
   <div class="paper-card-body">
