@@ -8,7 +8,6 @@ tags:
   - hierarchical-rl
   - skill-learning
   - reinforcement-learning
+repo: "https://github.com/CeHao1/skill-critic"
 project_page: "https://sites.google.com/view/skill-critic"
-preview_image: "/paper-previews/skill-critic.png"
-preview_video: "/paper-previews/skill-critic.mp4"
 date_added: "2026-02-27"
