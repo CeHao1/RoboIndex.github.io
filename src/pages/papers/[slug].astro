@@ -92,15 +92,25 @@ const related = allPapers
     </div>
   </section>
 
-  {(d.preview_video || d.preview_image) && (
-    <section class="paper-media reveal" style="margin-top: 26px;">
-      {d.preview_video ? (
-        <video src={base(d.preview_video)} controls muted loop playsinline poster={d.preview_image ? base(d.preview_image) : undefined}></video>
-      ) : d.preview_image ? (
-        <img src={base(d.preview_image)} alt={`${d.title} preview`} />
-      ) : null}
-    </section>
-  )}
+  {(() => {
+    let ogImage: string | undefined;
+    if (!d.preview_video && !d.preview_image && d.repo) {
+      const match = d.repo.match(/github\.com\/([^/]+\/[^/]+)/);
+      if (match) ogImage = `https://opengraph.githubassets.com/1/${match[1]}`;
+    }
+    const hasMedia = d.preview_video || d.preview_image || ogImage;
+    return hasMedia ? (
+      <section class="paper-media reveal" style="margin-top: 26px;">
+        {d.preview_video ? (
+          <video src={base(d.preview_video)} controls muted loop playsinline poster={d.preview_image ? base(d.preview_image) : undefined}></video>
+        ) : d.preview_image ? (
+          <img src={base(d.preview_image)} alt={`${d.title} preview`} />
+        ) : ogImage ? (
+          <img src={ogImage} alt={`${d.title} preview`} class="og-preview" />
+        ) : null}
+      </section>
+    ) : null;
+  })()}
 
   {related.length > 0 && (
     <section class="section reveal">
@@ -118,6 +128,7 @@ const related = allPapers
             tags={p.data.tags}
             preview_image={p.data.preview_image}
             preview_video={p.data.preview_video}
+            repo={p.data.repo}
             lang={lang}
           />
         ))}

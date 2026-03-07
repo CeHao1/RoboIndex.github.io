@@ -69,6 +69,7 @@ const allTags = [...new Set(papers.flatMap((p) => p.data.tags))].sort();
             tags={paper.data.tags}
             preview_image={paper.data.preview_image}
             preview_video={paper.data.preview_video}
+            repo={paper.data.repo}
             lang={lang}
           />
         </div>

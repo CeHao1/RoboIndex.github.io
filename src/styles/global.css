@@ -311,6 +311,31 @@ img, video { max-width: 100%; display: block; }
   object-fit: cover;
 }
 
+.paper-card-cover img.og-preview {
+  object-fit: contain;
+  background: #1a1a2e;
+  padding: 0;
+}
+
+.paper-card-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.paper-media .og-preview {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+}
+
 .paper-card-cover::after {
   content: "";
   position: absolute;
