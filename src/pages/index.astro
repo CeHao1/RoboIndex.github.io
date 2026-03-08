@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PaperCard from '@/components/PaperCard.astro';
+import ToolCard from '@/components/ToolCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
 import { base } from '@/utils/base';
@@ -13,6 +14,11 @@ const latestPapers = allPapers
   .slice(0, 4);
 
 const allGuides = await getCollection('guides');
+
+const allTools = await getCollection('tools');
+const latestTools = allTools
+  .sort((a, b) => b.data.date_added.localeCompare(a.data.date_added))
+  .slice(0, 3);
 
 function lh(path: string): string {
   const b = base(path);
@@ -41,6 +47,7 @@ function lh(path: string): string {
     <div class="hero-actions">
       <a class="btn btn-primary" href={lh('/papers/')}>{t(lang, 'heroCta')}</a>
       <a class="btn btn-secondary" href={lh('/guides/')}>{t(lang, 'heroGuideCta')}</a>
+      <a class="btn btn-outline" href={lh('/tools/')}>{t(lang, 'heroToolsCta')}</a>
     </div>
   </section>
 
@@ -90,6 +97,33 @@ function lh(path: string): string {
           <h3>{lang === 'en' ? guide.data.title_en : guide.data.title}</h3>
           <p>{lang === 'en' ? guide.data.summary_en : guide.data.summary}</p>
         </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- CLI Tools -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Tools</p>
+        <h2>{t(lang, 'latestTools')}</h2>
+      </div>
+      <a href={lh('/tools/')}>{t(lang, 'viewAll')} &rarr;</a>
+    </div>
+
+    <div class="card-grid three">
+      {latestTools.map((tool) => (
+        <ToolCard
+          slug={tool.id}
+          name={tool.data.name}
+          category={tool.data.category}
+          description={lang === 'en' ? tool.data.description_en : tool.data.description}
+          repo={tool.data.repo}
+          install={tool.data.install}
+          language={tool.data.language}
+          tags={tool.data.tags}
+          lang={lang}
+        />
       ))}
     </div>
   </section>

@@ -33,6 +33,15 @@ const lang: Lang = getLangFromUrl(Astro.url);
       </div>
 
       <div class="contribute-card">
+        <div class="contribute-icon">&#x1F6E0;</div>
+        <h3>{t(lang, 'addToolTitle')}</h3>
+        <p>{t(lang, 'addToolText')}</p>
+        <a class="btn btn-primary" href="https://github.com/fly-pigTH/RoboIndex.github.io/issues/new?template=add-tool.yml" target="_blank" rel="noreferrer">
+          GitHub Issue &rarr;
+        </a>
+      </div>
+
+      <div class="contribute-card">
         <div class="contribute-icon">&#x1F527;</div>
         <h3>{t(lang, 'improveTitle')}</h3>
         <p>{t(lang, 'improveText')}</p>
@@ -89,6 +98,22 @@ project_page: "https://your-project.github.io"
 arxiv: "https://arxiv.org/abs/xxxx.xxxxx"
 preview_image: "/paper-previews/your-paper.png"
 date_added: "2026-03-07"</code></pre>
+    </div>
+
+    <div style="margin-top: 16px; padding: 20px; border-radius: var(--radius-md); background: rgba(17,32,50,0.03); border: 1px solid var(--line);">
+      <h3 style="font-size: 0.95rem; margin-bottom: 8px;">{lang === 'en' ? 'Tool YAML template' : '工具 YAML 模板'}</h3>
+      <pre style="margin: 0; font-size: 0.82rem; overflow-x: auto; white-space: pre; color: var(--ink);"><code>name: "Tool Name"
+category: "agentic"          # agentic | bash | openclaw
+description: "工具简介"
+description_en: "Tool description"
+repo: "https://github.com/user/repo"
+install: "pip install tool-name"
+language: "Python"
+license: "MIT"
+tags:
+  - manipulation
+  - simulation
+date_added: "2026-03-09"</code></pre>
     </div>
   </section>
 </BaseLayout>

@@ -65,4 +65,20 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { papers, guides };
+const tools = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/tools' }),
+  schema: z.object({
+    name: z.string(),
+    category: z.enum(['agentic', 'bash', 'openclaw']),
+    description: z.string(),
+    description_en: z.string(),
+    repo: z.string().url(),
+    install: z.string().optional(),
+    language: z.string().optional(),
+    license: z.string().optional(),
+    tags: z.array(z.string()),
+    date_added: z.string(),
+  }),
+});
+
+export const collections = { papers, guides, tools };

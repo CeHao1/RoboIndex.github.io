@@ -1,0 +1,156 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ToolCard from '@/components/ToolCard.astro';
+import { getCollection } from 'astro:content';
+import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+
+const lang: Lang = getLangFromUrl(Astro.url);
+
+const allTools = await getCollection('tools');
+const tools = allTools.sort((a, b) => b.data.date_added.localeCompare(a.data.date_added));
+
+const categories = ['agentic', 'bash', 'openclaw'] as const;
+const categoryLabels = { agentic: t(lang, 'categoryAgentic'), bash: t(lang, 'categoryBash'), openclaw: t(lang, 'categoryOpenclaw') };
+const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
+---
+
+<BaseLayout title={t(lang, 'allTools')} description={t(lang, 'allToolsDesc')} lang={lang}>
+
+  <section class="hero reveal" style="padding: 36px 40px;">
+    <h1 style="font-size: clamp(1.5rem, 3vw, 2.2rem);">{t(lang, 'allTools')}</h1>
+    <p class="hero-subtitle">{t(lang, 'allToolsDesc')}</p>
+
+    <div class="search-wrapper" style="max-width: 560px; margin: 20px auto 0;">
+      <span class="search-icon">&#x1F50D;</span>
+      <input
+        type="text"
+        id="tool-search"
+        class="search-input-page"
+        placeholder={lang === 'en' ? 'Search tools, tags...' : '搜索工具、标签...'}
+        autocomplete="off"
+      />
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <!-- Category filter -->
+    <div class="filter-bar" id="category-filter">
+      <button class="filter-btn active" data-category="all">{t(lang, 'filterAll')}</button>
+      {categories.map((c) => (
+        <button class="filter-btn" data-category={c}>{categoryLabels[c]}</button>
+      ))}
+    </div>
+
+    <!-- Tag filter -->
+    <div class="filter-bar" id="tool-tag-filter" style="margin-bottom: 16px;">
+      {allTags.map((tag) => (
+        <button class="filter-btn" data-tag={tag}>{tag}</button>
+      ))}
+    </div>
+
+    <p class="paper-count" id="tool-count">
+      <span id="count-num">{tools.length}</span> {t(lang, 'toolCount')}
+    </p>
+
+    <div class="card-grid three" id="tool-grid">
+      {tools.map((tool) => (
+        <div
+          class="tool-item"
+          data-name={tool.data.name.toLowerCase()}
+          data-desc={(lang === 'en' ? tool.data.description_en : tool.data.description).toLowerCase()}
+          data-category={tool.data.category}
+          data-tags={tool.data.tags.join(',')}
+        >
+          <ToolCard
+            slug={tool.id}
+            name={tool.data.name}
+            category={tool.data.category}
+            description={lang === 'en' ? tool.data.description_en : tool.data.description}
+            repo={tool.data.repo}
+            install={tool.data.install}
+            language={tool.data.language}
+            tags={tool.data.tags}
+            lang={lang}
+          />
+        </div>
+      ))}
+    </div>
+
+    <p class="no-results" id="no-results" style="display: none;">
+      {t(lang, 'noToolResults')}
+    </p>
+  </section>
+
+  <script>
+    const searchInput = document.getElementById('tool-search') as HTMLInputElement;
+    const items = document.querySelectorAll('.tool-item') as NodeListOf<HTMLElement>;
+    const countEl = document.getElementById('count-num')!;
+    const noResults = document.getElementById('no-results')!;
+    const grid = document.getElementById('tool-grid')!;
+
+    let activeCategory = 'all';
+    let activeTag = '';
+    let searchQuery = '';
+
+    function filterTools() {
+      let visible = 0;
+      items.forEach((item) => {
+        const name = item.dataset.name ?? '';
+        const desc = item.dataset.desc ?? '';
+        const category = item.dataset.category ?? '';
+        const tags = item.dataset.tags ?? '';
+
+        const matchCategory = activeCategory === 'all' || category === activeCategory;
+        const matchTag = !activeTag || tags.split(',').includes(activeTag);
+        const matchSearch = !searchQuery ||
+          name.includes(searchQuery) ||
+          desc.includes(searchQuery) ||
+          tags.includes(searchQuery);
+
+        const show = matchCategory && matchTag && matchSearch;
+        item.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      countEl.textContent = String(visible);
+      noResults.style.display = visible === 0 ? '' : 'none';
+      grid.style.display = visible === 0 ? 'none' : '';
+    }
+
+    // Category filter
+    document.querySelectorAll('#category-filter .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#category-filter .filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = (btn as HTMLElement).dataset.category ?? 'all';
+        filterTools();
+      });
+    });
+
+    // Tag filter
+    document.querySelectorAll('#tool-tag-filter .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = (btn as HTMLElement).dataset.tag ?? '';
+        if (activeTag === tag) {
+          activeTag = '';
+          btn.classList.remove('active');
+        } else {
+          document.querySelectorAll('#tool-tag-filter .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeTag = tag;
+        }
+        filterTools();
+      });
+    });
+
+    // Search
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value.trim().toLowerCase();
+        filterTools();
+      });
+    }
+
+    filterTools();
+  </script>
+</BaseLayout>

@@ -1,0 +1,13 @@
+name: "robomimic"
+category: "agentic"
+description: "用于机器人学习 demonstration 的框架，支持离线强化学习和模仿学习算法的标准化训练与评估。"
+description_en: "Framework for robot learning from demonstration, supporting standardized training and evaluation of offline RL and imitation learning algorithms."
+repo: "https://github.com/ARISE-Initiative/robomimic"
+install: "pip install robomimic"
+language: "Python"
+license: "MIT"
+tags:
+  - imitation-learning
+  - manipulation
+  - benchmark
+date_added: "2026-03-09"

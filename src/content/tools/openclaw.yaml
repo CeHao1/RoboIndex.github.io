@@ -1,0 +1,13 @@
+name: "OpenClaw"
+category: "openclaw"
+description: "面向机器人操作的开源 AI Agent 框架，支持多种夹爪和灵巧手的策略部署与仿真训练。"
+description_en: "Open-source AI agent framework for robotic manipulation, supporting policy deployment and sim training for grippers and dexterous hands."
+repo: "https://github.com/OpenClaw-ai/openclaw"
+install: "pip install openclaw"
+language: "Python"
+license: "Apache-2.0"
+tags:
+  - manipulation
+  - agent
+  - simulation
+date_added: "2026-03-09"

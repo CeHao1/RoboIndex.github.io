@@ -1,0 +1,13 @@
+name: "LeRobot"
+category: "agentic"
+description: "Hugging Face 推出的端到端机器人学习库，提供预训练模型、数据集和真机部署工具链。"
+description_en: "Hugging Face's end-to-end robot learning library providing pretrained models, datasets, and real-robot deployment tooling."
+repo: "https://github.com/huggingface/lerobot"
+install: "pip install lerobot"
+language: "Python"
+license: "Apache-2.0"
+tags:
+  - imitation-learning
+  - manipulation
+  - pretrained-models
+date_added: "2026-03-09"
