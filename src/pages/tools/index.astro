@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ToolCard from '@/components/ToolCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+import { fetchAllStats } from '@/utils/github-stats';
 
 const lang: Lang = getLangFromUrl(Astro.url);
 
@@ -12,6 +13,10 @@ const tools = allTools.sort((a, b) => b.data.date_added.localeCompare(a.data.dat
 const categories = ['agentic', 'bash', 'openclaw'] as const;
 const categoryLabels = { agentic: t(lang, 'categoryAgentic'), bash: t(lang, 'categoryBash'), openclaw: t(lang, 'categoryOpenclaw') };
 const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
+const allLanguages = [...new Set(tools.map((t) => t.data.language).filter(Boolean) as string[])].sort();
+
+// Fetch GitHub stats at build time
+const statsMap = await fetchAllStats(tools);
 ---
 
 <BaseLayout title={t(lang, 'allTools')} description={t(lang, 'allToolsDesc')} lang={lang}>
@@ -41,11 +46,27 @@ const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
       ))}
     </div>
 
-    <!-- Tag filter -->
+    <!-- Language filter -->
+    <div class="filter-bar" id="language-filter">
+      <button class="filter-btn active" data-language="all">{t(lang, 'filterAll')}</button>
+      {allLanguages.map((lang) => (
+        <button class="filter-btn" data-language={lang}>{lang}</button>
+      ))}
+    </div>
+
+    <!-- Tag filter (multi-select) -->
     <div class="filter-bar" id="tool-tag-filter" style="margin-bottom: 16px;">
       {allTags.map((tag) => (
         <button class="filter-btn" data-tag={tag}>{tag}</button>
       ))}
+    </div>
+
+    <!-- Sort bar -->
+    <div class="sort-bar" id="sort-bar">
+      <label>{lang === 'en' ? 'Sort:' : '排序:'}</label>
+      <button class="filter-btn active" data-sort="date">{t(lang, 'sortDate')}</button>
+      <button class="filter-btn" data-sort="name">{t(lang, 'sortName')}</button>
+      <button class="filter-btn" data-sort="stars">{t(lang, 'sortStars')}</button>
     </div>
 
     <p class="paper-count" id="tool-count">
@@ -53,27 +74,35 @@ const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
     </p>
 
     <div class="card-grid three" id="tool-grid">
-      {tools.map((tool) => (
-        <div
-          class="tool-item"
-          data-name={tool.data.name.toLowerCase()}
-          data-desc={(lang === 'en' ? tool.data.description_en : tool.data.description).toLowerCase()}
-          data-category={tool.data.category}
-          data-tags={tool.data.tags.join(',')}
-        >
-          <ToolCard
-            slug={tool.id}
-            name={tool.data.name}
-            category={tool.data.category}
-            description={lang === 'en' ? tool.data.description_en : tool.data.description}
-            repo={tool.data.repo}
-            install={tool.data.install}
-            language={tool.data.language}
-            tags={tool.data.tags}
-            lang={lang}
-          />
-        </div>
-      ))}
+      {tools.map((tool) => {
+        const stats = statsMap.get(tool.id);
+        return (
+          <div
+            class="tool-item"
+            data-name={tool.data.name.toLowerCase()}
+            data-desc={(lang === 'en' ? tool.data.description_en : tool.data.description).toLowerCase()}
+            data-category={tool.data.category}
+            data-tags={tool.data.tags.join(',')}
+            data-language={tool.data.language ?? ''}
+            data-date={tool.data.date_added}
+            data-stars={String(stats?.stars ?? 0)}
+          >
+            <ToolCard
+              slug={tool.id}
+              name={tool.data.name}
+              category={tool.data.category}
+              description={lang === 'en' ? tool.data.description_en : tool.data.description}
+              repo={tool.data.repo}
+              install={tool.data.install}
+              language={tool.data.language}
+              tags={tool.data.tags}
+              lang={lang}
+              stars={stats?.stars}
+              forks={stats?.forks}
+            />
+          </div>
+        );
+      })}
     </div>
 
     <p class="no-results" id="no-results" style="display: none;">
@@ -89,8 +118,10 @@ const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
     const grid = document.getElementById('tool-grid')!;
 
     let activeCategory = 'all';
-    let activeTag = '';
+    let activeTags = new Set<string>();
+    let activeLanguage = 'all';
     let searchQuery = '';
+    let activeSort = 'date';
 
     function filterTools() {
       let visible = 0;
@@ -99,15 +130,17 @@ const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
         const desc = item.dataset.desc ?? '';
         const category = item.dataset.category ?? '';
         const tags = item.dataset.tags ?? '';
+        const language = item.dataset.language ?? '';
 
         const matchCategory = activeCategory === 'all' || category === activeCategory;
-        const matchTag = !activeTag || tags.split(',').includes(activeTag);
+        const matchLanguage = activeLanguage === 'all' || language === activeLanguage;
+        const matchTags = activeTags.size === 0 || [...activeTags].every((t) => tags.split(',').includes(t));
         const matchSearch = !searchQuery ||
           name.includes(searchQuery) ||
           desc.includes(searchQuery) ||
           tags.includes(searchQuery);
 
-        const show = matchCategory && matchTag && matchSearch;
+        const show = matchCategory && matchLanguage && matchTags && matchSearch;
         item.style.display = show ? '' : 'none';
         if (show) visible++;
       });
@@ -115,6 +148,20 @@ const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
       countEl.textContent = String(visible);
       noResults.style.display = visible === 0 ? '' : 'none';
       grid.style.display = visible === 0 ? 'none' : '';
+    }
+
+    function sortTools() {
+      const arr = [...items].sort((a, b) => {
+        if (activeSort === 'name') {
+          return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+        }
+        if (activeSort === 'stars') {
+          return Number(b.dataset.stars ?? 0) - Number(a.dataset.stars ?? 0);
+        }
+        // date (default) — newest first
+        return (b.dataset.date ?? '').localeCompare(a.dataset.date ?? '');
+      });
+      arr.forEach((el) => grid.appendChild(el));
     }
 
     // Category filter
@@ -127,18 +174,38 @@ const allTags = [...new Set(tools.flatMap((t) => t.data.tags))].sort();
       });
     });
 
-    // Tag filter
+    // Language filter
+    document.querySelectorAll('#language-filter .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#language-filter .filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeLanguage = (btn as HTMLElement).dataset.language ?? 'all';
+        filterTools();
+      });
+    });
+
+    // Tag filter (multi-select with AND logic)
     document.querySelectorAll('#tool-tag-filter .filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const tag = (btn as HTMLElement).dataset.tag ?? '';
-        if (activeTag === tag) {
-          activeTag = '';
+        if (activeTags.has(tag)) {
+          activeTags.delete(tag);
           btn.classList.remove('active');
         } else {
-          document.querySelectorAll('#tool-tag-filter .filter-btn').forEach((b) => b.classList.remove('active'));
+          activeTags.add(tag);
           btn.classList.add('active');
-          activeTag = tag;
         }
+        filterTools();
+      });
+    });
+
+    // Sort
+    document.querySelectorAll('#sort-bar .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sort-bar .filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSort = (btn as HTMLElement).dataset.sort ?? 'date';
+        sortTools();
         filterTools();
       });
     });

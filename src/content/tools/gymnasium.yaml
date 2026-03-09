@@ -1,0 +1,13 @@
+name: "Gymnasium"
+category: "agentic"
+description: "OpenAI Gym 的官方继任者，提供标准化的强化学习环境接口，广泛用于机器人控制任务的算法开发和评估。"
+description_en: "Official successor to OpenAI Gym, providing a standard API for reinforcement learning environments widely used in robotics control."
+repo: "https://github.com/Farama-Foundation/Gymnasium"
+install: "pip install gymnasium"
+language: "Python"
+license: "MIT"
+tags:
+  - reinforcement-learning
+  - simulation
+  - benchmark
+date_added: "2026-03-09"

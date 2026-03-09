@@ -1,5 +1,6 @@
 ---
 import { base } from '@/utils/base';
+import { formatNumber } from '@/utils/github-stats';
 
 interface Props {
   slug: string;
@@ -11,9 +12,11 @@ interface Props {
   language?: string;
   tags: string[];
   lang?: string;
+  stars?: number;
+  forks?: number;
 }
 
-const { slug, name, category, description, repo, install, language, tags, lang } = Astro.props;
+const { slug, name, category, description, repo, install, language, tags, lang, stars, forks } = Astro.props;
 const toolBase = base(`/tools/${slug}/`);
 const href = lang === 'en' ? `${toolBase}?lang=en` : toolBase;
 
@@ -44,6 +47,12 @@ if (match) {
   <div class="tool-card-body">
     <h3>{name}</h3>
     <p class="abstract">{description}</p>
+    {(stars != null || forks != null) && (
+      <div class="tool-card-stats">
+        {stars != null && <span>&#9733; {formatNumber(stars)}</span>}
+        {forks != null && <span>&#128256; {formatNumber(forks)}</span>}
+      </div>
+    )}
     {install && <code class="tool-install">{install}</code>}
     <div class="paper-card-tags">
       {tags.map((tag) => <span class="tag">{tag}</span>)}

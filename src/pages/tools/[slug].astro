@@ -4,16 +4,23 @@ import ToolCard from '@/components/ToolCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
 import { base } from '@/utils/base';
+import { fetchGitHubStats, formatNumber } from '@/utils/github-stats';
 
 export async function getStaticPaths() {
   const tools = await getCollection('tools');
-  return tools.map((tool) => ({
-    params: { slug: tool.id },
-    props: { tool },
-  }));
+  const results = await Promise.all(
+    tools.map(async (tool) => {
+      const stats = await fetchGitHubStats(tool.data.repo);
+      return {
+        params: { slug: tool.id },
+        props: { tool, stats },
+      };
+    }),
+  );
+  return results;
 }
 
-const { tool } = Astro.props;
+const { tool, stats } = Astro.props;
 const lang: Lang = getLangFromUrl(Astro.url);
 const d = tool.data;
 
@@ -51,6 +58,13 @@ const categoryLabels: Record<string, string> = {
 };
 
 const description = lang === 'en' ? d.description_en : d.description;
+
+// Format last commit date
+let lastCommitLabel: string | undefined;
+if (stats?.lastCommit) {
+  const date = new Date(stats.lastCommit);
+  lastCommitLabel = date.toISOString().slice(0, 10);
+}
 ---
 
 <BaseLayout title={d.name} description={description} lang={lang}>
@@ -68,6 +82,14 @@ const description = lang === 'en' ? d.description_en : d.description;
     <h1>{d.name}</h1>
 
     <p style="color: var(--muted); max-width: 72ch; margin: 12px 0 0;">{description}</p>
+
+    {stats && (
+      <div class="tool-detail-stats">
+        <span>&#9733; {formatNumber(stats.stars)}</span>
+        <span>&#128256; {formatNumber(stats.forks)}</span>
+        {lastCommitLabel && <span>{lang === 'en' ? 'Last commit' : '最近提交'}: {lastCommitLabel}</span>}
+      </div>
+    )}
 
     <div class="paper-card-tags" style="margin-top: 16px;">
       {d.tags.map((tag) => <span class="tag">{tag}</span>)}

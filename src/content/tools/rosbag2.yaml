@@ -1,0 +1,13 @@
+name: "rosbag2"
+category: "bash"
+description: "ROS 2 的数据录制与回放工具，支持 MCAP/SQLite3 存储格式和话题过滤、时间裁剪等操作。"
+description_en: "ROS 2 data recording and playback tool supporting MCAP/SQLite3 storage formats with topic filtering and time slicing."
+repo: "https://github.com/ros2/rosbag2"
+install: "sudo apt install ros-humble-rosbag2"
+language: "C++"
+license: "Apache-2.0"
+tags:
+  - ros2
+  - data
+  - cli
+date_added: "2026-03-09"

@@ -1,0 +1,13 @@
+name: "colcon"
+category: "bash"
+description: "ROS 2 推荐的构建工具，支持多包工作空间的编译、测试和安装，兼容 CMake 和 Python 包。"
+description_en: "Recommended build tool for ROS 2, supporting multi-package workspace compilation, testing, and installation for CMake and Python packages."
+repo: "https://github.com/colcon/colcon-core"
+install: "pip install colcon-common-extensions"
+language: "Python"
+license: "Apache-2.0"
+tags:
+  - ros2
+  - build-tool
+  - cli
+date_added: "2026-03-09"

@@ -1,0 +1,13 @@
+name: "Gazebo"
+category: "bash"
+description: "开源 3D 机器人仿真器，提供物理引擎、传感器模型和环境建模，深度集成 ROS 2 生态。"
+description_en: "Open-source 3D robotics simulator with physics engines, sensor models, and world modeling, deeply integrated with the ROS 2 ecosystem."
+repo: "https://github.com/gazebosim/gz-sim"
+install: "sudo apt install gz-harmonic"
+language: "C++"
+license: "Apache-2.0"
+tags:
+  - simulation
+  - ros2
+  - physics
+date_added: "2026-03-09"

@@ -78,6 +78,9 @@ const tools = defineCollection({
     license: z.string().optional(),
     tags: z.array(z.string()),
     date_added: z.string(),
+    stars: z.number().optional(),
+    forks: z.number().optional(),
+    last_commit: z.string().optional(),
   }),
 });
 

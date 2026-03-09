@@ -1,0 +1,13 @@
+name: "Drake"
+category: "agentic"
+description: "MIT 开发的机器人规划与控制工具箱，擅长多体动力学建模、轨迹优化和数学规划求解。"
+description_en: "MIT's robotics planning and control toolbox excelling at multibody dynamics modeling, trajectory optimization, and mathematical programming."
+repo: "https://github.com/RobotLocomotion/drake"
+install: "pip install drake"
+language: "C++"
+license: "BSD-3-Clause"
+tags:
+  - planning
+  - control
+  - dynamics
+date_added: "2026-03-09"

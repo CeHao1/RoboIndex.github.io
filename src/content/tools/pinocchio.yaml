@@ -1,0 +1,13 @@
+name: "Pinocchio"
+category: "agentic"
+description: "高效的刚体动力学算法库，提供正/逆运动学、动力学计算和自动微分，广泛用于机器人控制与优化。"
+description_en: "Efficient rigid-body dynamics library providing forward/inverse kinematics, dynamics computation, and automatic differentiation for robotics control and optimization."
+repo: "https://github.com/stack-of-tasks/pinocchio"
+install: "pip install pin"
+language: "C++"
+license: "BSD-2-Clause"
+tags:
+  - dynamics
+  - control
+  - optimization
+date_added: "2026-03-09"

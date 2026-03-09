@@ -1,0 +1,13 @@
+name: "meshcat-python"
+category: "bash"
+description: "基于 WebSocket 的 3D 几何可视化工具，支持从 Python 脚本实时推送网格和点云到浏览器。"
+description_en: "WebSocket-based 3D geometry visualizer for pushing meshes and point clouds from Python scripts to the browser in real time."
+repo: "https://github.com/meshcat-dev/meshcat-python"
+install: "pip install meshcat"
+language: "Python"
+license: "MIT"
+tags:
+  - visualization
+  - 3d
+  - cli
+date_added: "2026-03-09"

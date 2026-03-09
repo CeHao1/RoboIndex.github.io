@@ -90,6 +90,10 @@ const translations = {
     addToolTitle: '推荐工具',
     addToolText: '提交一个 YAML 文件即可推荐新的 CLI 工具，无需编写代码。',
     copyInstall: '复制',
+    sortDate: '按添加日期',
+    sortName: '按名称 A-Z',
+    sortStars: '按 Stars',
+    filterByLanguage: '按语言筛选',
   },
   en: {
     siteTitle: 'RoboIndex',
@@ -180,6 +184,10 @@ const translations = {
     addToolTitle: 'Suggest a Tool',
     addToolText: 'Submit a single YAML file to recommend a new CLI tool. No coding required.',
     copyInstall: 'Copy',
+    sortDate: 'Date Added',
+    sortName: 'Name A-Z',
+    sortStars: 'Stars',
+    filterByLanguage: 'Filter by language',
   },
 } as const;
 

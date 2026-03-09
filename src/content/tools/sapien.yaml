@@ -1,0 +1,13 @@
+name: "SAPIEN"
+category: "agentic"
+description: "面向机器人与具身 AI 的交互式仿真平台，支持真实感渲染、关节体操作和触觉仿真。"
+description_en: "Interactive simulation platform for robotics and embodied AI, supporting photorealistic rendering, articulated object manipulation, and tactile simulation."
+repo: "https://github.com/haosulab/SAPIEN"
+install: "pip install sapien"
+language: "Python"
+license: "MIT"
+tags:
+  - simulation
+  - manipulation
+  - embodied-ai
+date_added: "2026-03-09"
