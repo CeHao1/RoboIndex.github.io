@@ -1,0 +1,13 @@
+name: "RViz2"
+category: "bash"
+description: "ROS 2 的 3D 可视化工具，支持实时显示传感器数据、机器人模型、TF 坐标树和导航路径。"
+description_en: "ROS 2's 3D visualization tool for real-time display of sensor data, robot models, TF trees, and navigation paths."
+repo: "https://github.com/ros2/rviz"
+install: "sudo apt install ros-humble-rviz2"
+language: "C++"
+license: "BSD-3-Clause"
+tags:
+  - visualization
+  - ros2
+  - 3d
+date_added: "2026-03-09"

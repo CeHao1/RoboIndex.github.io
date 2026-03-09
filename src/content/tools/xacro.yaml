@@ -1,0 +1,13 @@
+name: "xacro"
+category: "bash"
+description: "ROS 生态的 XML 宏处理器，用于模板化生成 URDF/SDF 机器人模型文件，支持参数化和条件逻辑。"
+description_en: "XML macro processor for the ROS ecosystem, generating URDF/SDF robot model files with parameterization and conditional logic."
+repo: "https://github.com/ros/xacro"
+install: "pip install xacro"
+language: "Python"
+license: "BSD-3-Clause"
+tags:
+  - ros2
+  - urdf
+  - modeling
+date_added: "2026-03-09"

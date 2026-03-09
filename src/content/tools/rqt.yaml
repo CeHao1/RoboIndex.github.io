@@ -1,0 +1,13 @@
+name: "rqt"
+category: "bash"
+description: "ROS 2 的可插拔 GUI 工具框架，提供话题监控、服务调用、日志查看等 CLI 可调用的图形化插件集。"
+description_en: "Pluggable GUI toolkit for ROS 2 with CLI-invokable graphical plugins for topic monitoring, service calls, and log viewing."
+repo: "https://github.com/ros-visualization/rqt"
+install: "sudo apt install ros-humble-rqt"
+language: "Python"
+license: "BSD-3-Clause"
+tags:
+  - visualization
+  - ros2
+  - cli
+date_added: "2026-03-09"

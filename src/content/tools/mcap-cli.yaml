@@ -1,0 +1,13 @@
+name: "MCAP CLI"
+category: "bash"
+description: "Foxglove 推出的 MCAP 录制文件命令行工具，支持数据查看、话题过滤、文件合并和格式转换。"
+description_en: "Foxglove's MCAP recording file CLI for data inspection, topic filtering, file merging, and format conversion."
+repo: "https://github.com/foxglove/mcap"
+install: "go install github.com/foxglove/mcap/go/cli/mcap@latest"
+language: "Go"
+license: "MIT"
+tags:
+  - data
+  - recording
+  - cli
+date_added: "2026-03-09"

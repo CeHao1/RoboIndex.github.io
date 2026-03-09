@@ -1,0 +1,13 @@
+name: "vcstool"
+category: "bash"
+description: "用于同时管理多个版本控制仓库的命令行工具，通过 .repos 文件批量导入、拉取和检查状态。"
+description_en: "CLI tool for managing multiple VCS repositories simultaneously via .repos files for bulk import, pull, and status checks."
+repo: "https://github.com/dirk-thomas/vcstool"
+install: "pip install vcstool"
+language: "Python"
+license: "Apache-2.0"
+tags:
+  - ros2
+  - version-control
+  - cli
+date_added: "2026-03-09"

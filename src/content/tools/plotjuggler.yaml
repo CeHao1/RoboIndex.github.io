@@ -1,0 +1,13 @@
+name: "PlotJuggler"
+category: "bash"
+description: "强大的时间序列数据可视化工具，支持 ROS 话题、CSV、MCAP 等多种数据源的实时绘图和回放分析。"
+description_en: "Powerful time-series data visualization tool supporting real-time plotting and replay analysis from ROS topics, CSV, MCAP, and more."
+repo: "https://github.com/facontidavide/PlotJuggler"
+install: "sudo apt install ros-humble-plotjuggler-ros"
+language: "C++"
+license: "MPL-2.0"
+tags:
+  - visualization
+  - data
+  - ros2
+date_added: "2026-03-09"

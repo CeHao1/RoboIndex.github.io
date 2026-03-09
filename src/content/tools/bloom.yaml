@@ -1,0 +1,13 @@
+name: "bloom"
+category: "bash"
+description: "ROS 包发布自动化工具，用于生成 debian/RPM 发布配置并提交到 rosdistro 索引，简化开源发布流程。"
+description_en: "ROS package release automation tool for generating debian/RPM release configs and submitting to the rosdistro index."
+repo: "https://github.com/ros-infrastructure/bloom"
+install: "pip install bloom"
+language: "Python"
+license: "BSD-3-Clause"
+tags:
+  - ros2
+  - release
+  - cli
+date_added: "2026-03-09"

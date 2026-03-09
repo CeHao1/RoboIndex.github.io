@@ -1,0 +1,13 @@
+name: "Webots"
+category: "bash"
+description: "Cyberbotics 开发的开源机器人仿真器，提供 CLI 和 ROS 2 集成，支持无头模式批量仿真运行。"
+description_en: "Open-source robot simulator by Cyberbotics with CLI and ROS 2 integration, supporting headless batch simulation."
+repo: "https://github.com/cyberbotics/webots"
+install: "sudo snap install webots"
+language: "C++"
+license: "Apache-2.0"
+tags:
+  - simulation
+  - ros2
+  - physics
+date_added: "2026-03-09"

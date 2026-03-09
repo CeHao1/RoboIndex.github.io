@@ -1,0 +1,13 @@
+name: "rosdep"
+category: "bash"
+description: "ROS 官方的依赖解析与安装工具，自动解析 package.xml 中声明的系统和 ROS 依赖并批量安装。"
+description_en: "Official ROS dependency resolver that automatically parses and installs system and ROS dependencies declared in package.xml."
+repo: "https://github.com/ros-infrastructure/rosdep"
+install: "pip install rosdep"
+language: "Python"
+license: "BSD-3-Clause"
+tags:
+  - ros2
+  - dependency
+  - cli
+date_added: "2026-03-09"
