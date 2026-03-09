@@ -1,0 +1,23 @@
+{
+  "name": "roboindex-monorepo",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "RoboIndex - Robotics research open-source community",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:cli": "npm run build -w packages/cli",
+    "build:mcp": "npm run build -w packages/mcp-server"
+  },
+  "dependencies": {
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.3.0"
+  }
+}

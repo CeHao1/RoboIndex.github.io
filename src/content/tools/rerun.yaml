@@ -1,0 +1,13 @@
+name: "Rerun"
+category: "bash"
+description: "多模态数据可视化 SDK 与 CLI，支持从终端实时记录和查看图像、点云、位姿等机器人感知数据流。"
+description_en: "Multimodal data visualization SDK and CLI for real-time logging and viewing of images, point clouds, poses, and other robotics perception streams."
+repo: "https://github.com/rerun-io/rerun"
+install: "pip install rerun-sdk"
+language: "Rust"
+license: "Apache-2.0"
+tags:
+  - visualization
+  - data
+  - cli
+date_added: "2026-03-09"

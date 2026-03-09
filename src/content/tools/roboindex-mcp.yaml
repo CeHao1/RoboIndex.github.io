@@ -1,0 +1,14 @@
+name: "RoboIndex MCP Server"
+category: "agentic"
+description: "RoboIndex MCP 服务器，让 Claude Code 和 OpenClaw 等 AI 工具直接查询机器人论文和工具。"
+description_en: "MCP server for RoboIndex, enabling Claude Code and OpenClaw to query robotics papers and tools."
+repo: "https://github.com/fly-pigTH/RoboIndex.github.io"
+install: "npx @roboindex/mcp-server"
+language: "TypeScript"
+license: "MIT"
+tags:
+  - roboindex
+  - mcp
+  - agent
+  - ai
+date_added: "2026-03-09"

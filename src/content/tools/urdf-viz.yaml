@@ -1,0 +1,13 @@
+name: "urdf-viz"
+category: "bash"
+description: "轻量级 URDF 模型可视化工具，支持关节滑块交互和实时 3D 渲染，用于快速检查机器人模型。"
+description_en: "Lightweight URDF model visualizer with interactive joint sliders and real-time 3D rendering for quick robot model inspection."
+repo: "https://github.com/openrr/urdf-viz"
+install: "cargo install urdf-viz"
+language: "Rust"
+license: "Apache-2.0"
+tags:
+  - visualization
+  - urdf
+  - cli
+date_added: "2026-03-09"

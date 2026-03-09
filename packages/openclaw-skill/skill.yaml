@@ -1,0 +1,29 @@
+name: roboindex
+description: Search robotics papers, tools, and submission guides via RoboIndex
+version: 0.1.0
+author: RoboIndex
+api_base: https://fly-pigth.github.io/RoboIndex.github.io
+
+tools:
+  - name: search_papers
+    description: Search robotics papers by keyword, tag, venue, or year
+    parameters:
+      query: { type: string, optional: true }
+      tag: { type: string, optional: true }
+      venue: { type: string, optional: true }
+      year: { type: number, optional: true }
+      limit: { type: number, optional: true, default: 10 }
+    endpoint: /api/papers.json
+
+  - name: search_tools
+    description: Search robotics CLI tools by keyword, category, or language
+    parameters:
+      query: { type: string, optional: true }
+      category: { type: string, optional: true }
+      language: { type: string, optional: true }
+      limit: { type: number, optional: true, default: 10 }
+    endpoint: /api/tools.json
+
+  - name: list_guides
+    description: List submission guides with phases, checklists, and pitfalls
+    endpoint: /api/guides.json

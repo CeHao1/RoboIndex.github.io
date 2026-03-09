@@ -1,0 +1,13 @@
+name: "Foxglove CLI"
+category: "bash"
+description: "Foxglove 提供的命令行工具，用于导入、管理和转换 MCAP/ROS bag 数据文件。"
+description_en: "Command-line tool by Foxglove for importing, managing, and converting MCAP/ROS bag data files."
+repo: "https://github.com/foxglove/foxglove-cli"
+install: "npm install -g @foxglove/cli"
+language: "TypeScript"
+license: "MIT"
+tags:
+  - data
+  - visualization
+  - cli
+date_added: "2026-03-09"

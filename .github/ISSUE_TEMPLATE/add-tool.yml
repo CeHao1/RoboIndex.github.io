@@ -1,0 +1,79 @@
+name: Add Tool
+description: Suggest a new CLI tool for RoboIndex
+title: "[Tool] "
+labels: ["tool", "content"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool Name
+      placeholder: "e.g., OpenClaw"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - agentic
+        - bash
+        - openclaw
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description (Chinese)
+      placeholder: "工具的中文简介"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description_en
+    attributes:
+      label: Description (English)
+      placeholder: "Brief description of the tool"
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: "https://github.com/user/repo"
+    validations:
+      required: true
+
+  - type: input
+    id: install
+    attributes:
+      label: Install Command
+      placeholder: "pip install tool-name"
+
+  - type: input
+    id: language
+    attributes:
+      label: Primary Language
+      placeholder: "Python"
+
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: "MIT"
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (comma-separated)
+      placeholder: "manipulation, simulation, agent"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional Notes
+      placeholder: "Any extra context about this tool"

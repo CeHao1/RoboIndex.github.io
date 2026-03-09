@@ -1,0 +1,61 @@
+---
+import { base } from '@/utils/base';
+import { formatNumber } from '@/utils/github-stats';
+
+interface Props {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  repo: string;
+  install?: string;
+  language?: string;
+  tags: string[];
+  lang?: string;
+  stars?: number;
+  forks?: number;
+}
+
+const { slug, name, category, description, repo, install, language, tags, lang, stars, forks } = Astro.props;
+const toolBase = base(`/tools/${slug}/`);
+const href = lang === 'en' ? `${toolBase}?lang=en` : toolBase;
+
+// Generate GitHub OpenGraph image URL
+let ogImage: string | undefined;
+const match = repo.match(/github\.com\/([^/]+\/[^/]+)/);
+if (match) {
+  ogImage = `https://opengraph.githubassets.com/1/${match[1]}`;
+}
+---
+
+<a class="tool-card" href={href}>
+  <div class="tool-card-cover">
+    {ogImage && (
+      <img
+        src={ogImage}
+        alt={`${name} preview`}
+        loading="lazy"
+        onerror="this.style.display='none';this.parentElement.querySelector('.tool-card-fallback').style.display='flex'"
+      />
+    )}
+    <div class="tool-card-fallback" style={ogImage ? 'display:none' : undefined}>
+      <span>{name}</span>
+    </div>
+    <span class="tool-card-badge">{category}</span>
+    {language && <span class="tool-card-lang">{language}</span>}
+  </div>
+  <div class="tool-card-body">
+    <h3>{name}</h3>
+    <p class="abstract">{description}</p>
+    {(stars != null || forks != null) && (
+      <div class="tool-card-stats">
+        {stars != null && <span>&#9733; {formatNumber(stars)}</span>}
+        {forks != null && <span>&#128256; {formatNumber(forks)}</span>}
+      </div>
+    )}
+    {install && <code class="tool-install">{install}</code>}
+    <div class="paper-card-tags">
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+  </div>
+</a>

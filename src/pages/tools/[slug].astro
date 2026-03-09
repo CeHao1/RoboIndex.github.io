@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ToolCard from '@/components/ToolCard.astro';
+import { getCollection } from 'astro:content';
+import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
+import { fetchGitHubStats, formatNumber } from '@/utils/github-stats';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  const results = await Promise.all(
+    tools.map(async (tool) => {
+      const stats = await fetchGitHubStats(tool.data.repo);
+      return {
+        params: { slug: tool.id },
+        props: { tool, stats },
+      };
+    }),
+  );
+  return results;
+}
+
+const { tool, stats } = Astro.props;
+const lang: Lang = getLangFromUrl(Astro.url);
+const d = tool.data;
+
+function lh(path: string): string {
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
+}
+
+// GitHub OG image
+let ogImage: string | undefined;
+const match = d.repo.match(/github\.com\/([^/]+\/[^/]+)/);
+if (match) {
+  ogImage = `https://opengraph.githubassets.com/1/${match[1]}`;
+}
+
+// Related tools: tag overlap + category match
+const allTools = await getCollection('tools');
+const related = allTools
+  .filter((t) => t.id !== tool.id)
+  .map((t) => {
+    const tagOverlap = t.data.tags.filter((tag) => d.tags.includes(tag)).length;
+    const categoryMatch = t.data.category === d.category ? 1 : 0;
+    return { tool: t, score: tagOverlap + categoryMatch };
+  })
+  .filter((r) => r.score > 0)
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map((r) => r.tool);
+
+const categoryLabels: Record<string, string> = {
+  agentic: t(lang, 'categoryAgentic'),
+  bash: t(lang, 'categoryBash'),
+  openclaw: t(lang, 'categoryOpenclaw'),
+};
+
+const description = lang === 'en' ? d.description_en : d.description;
+
+// Format last commit date
+let lastCommitLabel: string | undefined;
+if (stats?.lastCommit) {
+  const date = new Date(stats.lastCommit);
+  lastCommitLabel = date.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout title={d.name} description={description} lang={lang}>
+  <a class="back-link" href={lh('/tools/')}>
+    &larr; {t(lang, 'backToTools')}
+  </a>
+
+  <section class="paper-detail-hero reveal">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+      <span class="tag active">{categoryLabels[d.category] ?? d.category}</span>
+      {d.language && <span class="tag">{d.language}</span>}
+      {d.license && <span class="tag">{d.license}</span>}
+    </div>
+
+    <h1>{d.name}</h1>
+
+    <p style="color: var(--muted); max-width: 72ch; margin: 12px 0 0;">{description}</p>
+
+    {stats && (
+      <div class="tool-detail-stats">
+        <span>&#9733; {formatNumber(stats.stars)}</span>
+        <span>&#128256; {formatNumber(stats.forks)}</span>
+        {lastCommitLabel && <span>{lang === 'en' ? 'Last commit' : '最近提交'}: {lastCommitLabel}</span>}
+      </div>
+    )}
+
+    <div class="paper-card-tags" style="margin-top: 16px;">
+      {d.tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+
+    {d.install && (
+      <div class="tool-install-block" id="install-block">
+        <code>{d.install}</code>
+        <button class="copy-btn" id="copy-install">{t(lang, 'copyInstall')}</button>
+      </div>
+    )}
+
+    <div class="paper-links">
+      <a class="btn btn-primary" href={d.repo} target="_blank" rel="noreferrer">
+        {t(lang, 'repo')}
+      </a>
+    </div>
+  </section>
+
+  {ogImage && (
+    <section class="paper-media reveal" style="margin-top: 26px;">
+      <img
+        src={ogImage}
+        alt={`${d.name} preview`}
+        class="og-preview"
+        onerror="this.parentElement.style.display='none'"
+      />
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section reveal">
+      <div class="section-head">
+        <h2>{t(lang, 'relatedTools')}</h2>
+      </div>
+      <div class="card-grid three">
+        {related.map((rt) => (
+          <ToolCard
+            slug={rt.id}
+            name={rt.data.name}
+            category={rt.data.category}
+            description={lang === 'en' ? rt.data.description_en : rt.data.description}
+            repo={rt.data.repo}
+            install={rt.data.install}
+            language={rt.data.language}
+            tags={rt.data.tags}
+            lang={lang}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <script>
+    const copyBtn = document.getElementById('copy-install');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const block = document.getElementById('install-block');
+        const code = block?.querySelector('code');
+        if (code) {
+          navigator.clipboard.writeText(code.textContent ?? '');
+          copyBtn.textContent = copyBtn.dataset.copied ?? 'Copied!';
+          setTimeout(() => {
+            copyBtn.textContent = copyBtn.dataset.label ?? 'Copy';
+          }, 2000);
+        }
+      });
+    }
+  </script>
+</BaseLayout>

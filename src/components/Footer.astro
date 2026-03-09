@@ -1,0 +1,33 @@
+---
+import { t, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+function lh(path: string): string {
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
+}
+---
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <h3>RoboIndex</h3>
+    <p>{t(lang, 'footerTagline')}</p>
+  </div>
+
+  <div class="footer-links">
+    <a href={lh('/papers/')}>{t(lang, 'navPapers')}</a>
+    <a href={lh('/guides/')}>{t(lang, 'navGuides')}</a>
+    <a href={lh('/tools/')}>{t(lang, 'navTools')}</a>
+    <a href={lh('/contribute/')}>{t(lang, 'navContribute')}</a>
+    <a href="https://github.com/fly-pigTH/RoboIndex.github.io" target="_blank" rel="noreferrer">GitHub</a>
+  </div>
+
+  <p class="footer-credit">{t(lang, 'footerCredit')}</p>
+</footer>

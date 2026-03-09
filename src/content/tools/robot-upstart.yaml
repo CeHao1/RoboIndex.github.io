@@ -1,0 +1,13 @@
+name: "robot_upstart"
+category: "bash"
+description: "用于将 ROS launch 文件配置为系统服务的命令行工具，实现机器人开机自启动和后台守护运行。"
+description_en: "CLI tool for configuring ROS launch files as system services, enabling robot auto-start on boot and background daemon execution."
+repo: "https://github.com/clearpathrobotics/robot_upstart"
+install: "sudo apt install ros-humble-robot-upstart"
+language: "Python"
+license: "BSD-3-Clause"
+tags:
+  - ros2
+  - deployment
+  - cli
+date_added: "2026-03-09"

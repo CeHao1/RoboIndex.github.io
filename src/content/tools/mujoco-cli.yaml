@@ -1,0 +1,13 @@
+name: "MuJoCo"
+category: "bash"
+description: "DeepMind 的高性能多关节体物理仿真器，提供 CLI 工具用于模型编译、仿真运行和性能基准测试。"
+description_en: "DeepMind's high-performance multi-joint dynamics simulator with CLI tools for model compilation, simulation, and benchmarking."
+repo: "https://github.com/google-deepmind/mujoco"
+install: "pip install mujoco"
+language: "C++"
+license: "Apache-2.0"
+tags:
+  - simulation
+  - physics
+  - benchmark
+date_added: "2026-03-09"

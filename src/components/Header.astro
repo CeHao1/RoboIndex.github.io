@@ -1,0 +1,38 @@
+---
+import { t, type Lang } from '@/i18n/index';
+import { base } from '@/utils/base';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+function lh(path: string): string {
+  const b = base(path);
+  if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
+  return b;
+}
+---
+
+<header class="site-header">
+  <a class="brand" href={lh('/')}>
+    <span class="brand-mark">RI</span>
+    <span>RoboIndex</span>
+  </a>
+
+  <nav class="site-nav">
+    <a href={lh('/papers/')}>{t(lang, 'navPapers')}</a>
+    <a href={lh('/guides/')}>{t(lang, 'navGuides')}</a>
+    <a href={lh('/tools/')}>{t(lang, 'navTools')}</a>
+    <a href={lh('/contribute/')}>{t(lang, 'navContribute')}</a>
+    <a href={lh('/about/')}>{t(lang, 'navAbout')}</a>
+  </nav>
+
+  <div class="header-actions">
+    <div class="lang-switch">
+      <a class:list={['lang-btn', { active: lang === 'zh' }]} href={Astro.url.pathname}>中文</a>
+      <a class:list={['lang-btn', { active: lang === 'en' }]} href={`${Astro.url.pathname}?lang=en`}>EN</a>
+    </div>
+  </div>
+</header>

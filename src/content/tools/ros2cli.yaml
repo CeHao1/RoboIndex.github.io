@@ -1,0 +1,13 @@
+name: "ROS 2 CLI"
+category: "bash"
+description: "ROS 2 官方命令行工具集，用于话题发布/订阅、服务调用、参数管理和节点自检等操作。"
+description_en: "Official ROS 2 command-line tools for topic pub/sub, service calls, parameter management, and node introspection."
+repo: "https://github.com/ros2/ros2cli"
+install: "sudo apt install ros-jazzy-ros2cli"
+language: "Python"
+license: "Apache-2.0"
+tags:
+  - ros2
+  - middleware
+  - cli
+date_added: "2026-03-09"
