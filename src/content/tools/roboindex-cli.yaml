@@ -1,0 +1,14 @@
+name: "RoboIndex CLI"
+category: "agentic"
+description: "RoboIndex 命令行工具，从终端搜索和浏览机器人论文、CLI 工具和投稿攻略。"
+description_en: "Search and browse robotics papers, CLI tools, and submission guides from the terminal."
+repo: "https://github.com/fly-pigTH/RoboIndex.github.io"
+install: "npm install -g roboindex"
+language: "TypeScript"
+license: "MIT"
+tags:
+  - roboindex
+  - search
+  - papers
+  - cli
+date_added: "2026-03-09"
