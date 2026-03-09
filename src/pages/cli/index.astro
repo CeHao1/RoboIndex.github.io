@@ -1,0 +1,435 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+
+const lang: Lang = getLangFromUrl(Astro.url);
+const isEn = lang === 'en';
+---
+
+<BaseLayout title={t(lang, 'cliTutorial')} description={t(lang, 'cliTutorialDesc')} lang={lang}>
+
+  <section class="hero reveal" style="padding: 36px 40px;">
+    <h1 style="font-size: clamp(1.5rem, 3vw, 2.2rem);">
+      {isEn ? 'RoboIndex CLI' : 'RoboIndex 命令行工具'}
+    </h1>
+    <p class="hero-subtitle">
+      {isEn
+        ? 'Search robotics papers, tools, and submission guides — all from the terminal.'
+        : '从终端搜索机器人论文、CLI 工具和投稿攻略。'}
+    </p>
+    <div class="hero-actions" style="margin-top: 20px;">
+      <code class="cli-hero-install">npm install -g roboindex</code>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section class="section reveal">
+    <div class="section-head">
+      <h2>{isEn ? 'Quick Start' : '快速开始'}</h2>
+    </div>
+
+    <div class="cli-steps">
+      <div class="cli-step">
+        <span class="cli-step-num">1</span>
+        <div>
+          <h3>{isEn ? 'Install' : '安装'}</h3>
+          <pre><code>npm install -g roboindex</code></pre>
+          <p class="cli-note">{isEn ? 'Requires Node.js 18+' : '需要 Node.js 18+'}</p>
+        </div>
+      </div>
+      <div class="cli-step">
+        <span class="cli-step-num">2</span>
+        <div>
+          <h3>{isEn ? 'Search papers' : '搜索论文'}</h3>
+          <pre><code>roboindex search "manipulation"</code></pre>
+        </div>
+      </div>
+      <div class="cli-step">
+        <span class="cli-step-num">3</span>
+        <div>
+          <h3>{isEn ? 'Browse tools' : '浏览工具'}</h3>
+          <pre><code>roboindex tools</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commands Reference -->
+  <section class="section reveal">
+    <div class="section-head">
+      <h2>{isEn ? 'Commands' : '命令参考'}</h2>
+    </div>
+
+    <!-- papers -->
+    <div class="cli-cmd-block">
+      <h3>roboindex papers</h3>
+      <p>{isEn ? 'List, search, and filter robotics papers.' : '列出、搜索和筛选机器人论文。'}</p>
+      <pre><code>{`# List all papers
+roboindex papers
+
+# Filter by tag
+roboindex papers --tag manipulation
+
+# Filter by venue and year
+roboindex papers --venue RA-L --year 2025
+
+# Filter by author
+roboindex papers --author "Ce Hao"
+
+# View paper details
+roboindex papers gamma
+
+# Limit results
+roboindex papers --limit 5
+
+# JSON output (for piping)
+roboindex papers --json`}</code></pre>
+
+      <div class="cli-flags">
+        <h4>{isEn ? 'Options' : '选项'}</h4>
+        <table>
+          <tbody>
+            <tr><td><code>--tag &lt;tag&gt;</code></td><td>{isEn ? 'Filter by tag' : '按标签筛选'}</td></tr>
+            <tr><td><code>--venue &lt;venue&gt;</code></td><td>{isEn ? 'Filter by venue' : '按会议/期刊筛选'}</td></tr>
+            <tr><td><code>--year &lt;year&gt;</code></td><td>{isEn ? 'Filter by year' : '按年份筛选'}</td></tr>
+            <tr><td><code>--author &lt;name&gt;</code></td><td>{isEn ? 'Filter by author' : '按作者筛选'}</td></tr>
+            <tr><td><code>--limit &lt;n&gt;</code></td><td>{isEn ? 'Max results' : '最大结果数'}</td></tr>
+            <tr><td><code>--json</code></td><td>{isEn ? 'Output raw JSON' : '输出 JSON 格式'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- tools -->
+    <div class="cli-cmd-block">
+      <h3>roboindex tools</h3>
+      <p>{isEn ? 'List, search, and filter CLI tools.' : '列出、搜索和筛选 CLI 工具。'}</p>
+      <pre><code>{`# List all tools
+roboindex tools
+
+# Filter by category
+roboindex tools --category bash
+
+# Filter by language
+roboindex tools --language Python
+
+# Filter by tag
+roboindex tools --tag ros2
+
+# View tool details
+roboindex tools ros2cli
+
+# Chinese descriptions
+roboindex tools --lang zh`}</code></pre>
+
+      <div class="cli-flags">
+        <h4>{isEn ? 'Options' : '选项'}</h4>
+        <table>
+          <tbody>
+            <tr><td><code>--category &lt;cat&gt;</code></td><td>{isEn ? 'Filter by category (agentic, bash, openclaw)' : '按类别筛选'}</td></tr>
+            <tr><td><code>--language &lt;lang&gt;</code></td><td>{isEn ? 'Filter by programming language' : '按编程语言筛选'}</td></tr>
+            <tr><td><code>--tag &lt;tag&gt;</code></td><td>{isEn ? 'Filter by tag' : '按标签筛选'}</td></tr>
+            <tr><td><code>--lang &lt;en|zh&gt;</code></td><td>{isEn ? 'Display language (default: en)' : '显示语言（默认 en）'}</td></tr>
+            <tr><td><code>--json</code></td><td>{isEn ? 'Output raw JSON' : '输出 JSON 格式'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- guides -->
+    <div class="cli-cmd-block">
+      <h3>roboindex guides</h3>
+      <p>{isEn ? 'View submission guides with phases, checklists, and pitfalls.' : '查看投稿攻略，包含阶段、清单和常见坑位。'}</p>
+      <pre><code>{`# List all guides
+roboindex guides
+
+# View guide details (phases, checklist, pitfalls)
+roboindex guides ra-l
+
+# Chinese output
+roboindex guides ra-l --lang zh`}</code></pre>
+    </div>
+
+    <!-- search -->
+    <div class="cli-cmd-block">
+      <h3>roboindex search</h3>
+      <p>{isEn ? 'Full-text search across papers, tools, and guides.' : '跨论文、工具和攻略的全文搜索。'}</p>
+      <pre><code>{`# Search everything
+roboindex search "reinforcement learning"
+
+# Limit per collection
+roboindex search "simulation" --limit 3
+
+# JSON output
+roboindex search "ros2" --json`}</code></pre>
+    </div>
+
+    <!-- open -->
+    <div class="cli-cmd-block">
+      <h3>roboindex open</h3>
+      <p>{isEn ? 'Open a paper, tool, or guide page in your default browser.' : '在默认浏览器中打开论文、工具或攻略页面。'}</p>
+      <pre><code>{`# Open paper page
+roboindex open gamma
+
+# Open tool page
+roboindex open ros2cli`}</code></pre>
+    </div>
+
+    <!-- stats -->
+    <div class="cli-cmd-block">
+      <h3>roboindex stats</h3>
+      <p>{isEn ? 'Show collection statistics — counts, venues, years, top tags.' : '显示集合统计信息——数量、会议、年份、热门标签。'}</p>
+      <pre><code>{`# Human-readable stats
+roboindex stats
+
+# JSON for scripting
+roboindex stats --json`}</code></pre>
+    </div>
+  </section>
+
+  <!-- MCP Server -->
+  <section class="section reveal">
+    <div class="section-head">
+      <h2>{isEn ? 'MCP Server (AI Integration)' : 'MCP 服务器（AI 集成）'}</h2>
+    </div>
+
+    <p style="color: var(--muted); margin-bottom: 20px;">
+      {isEn
+        ? 'RoboIndex provides an MCP server that integrates with Claude Code, OpenClaw, and any MCP-compatible AI tool.'
+        : 'RoboIndex 提供 MCP 服务器，可与 Claude Code、OpenClaw 及任何兼容 MCP 的 AI 工具集成。'}
+    </p>
+
+    <div class="cli-cmd-block">
+      <h3>{isEn ? 'Setup for Claude Code' : 'Claude Code 配置'}</h3>
+      <p>{isEn ? 'Add to your Claude Code settings:' : '添加到 Claude Code 设置中：'}</p>
+      <pre><code>{`// .claude/settings.json
+{
+  "mcpServers": {
+    "roboindex": {
+      "command": "npx",
+      "args": ["@roboindex/mcp-server"]
+    }
+  }
+}`}</code></pre>
+    </div>
+
+    <div class="cli-cmd-block">
+      <h3>{isEn ? 'Available MCP Tools' : '可用 MCP 工具'}</h3>
+      <div class="cli-flags">
+        <table>
+          <tbody>
+            <tr><td><code>search_papers</code></td><td>{isEn ? 'Search papers by keyword, tag, venue, year' : '按关键词、标签、会议、年份搜索论文'}</td></tr>
+            <tr><td><code>get_paper</code></td><td>{isEn ? 'Get paper details by ID' : '按 ID 获取论文详情'}</td></tr>
+            <tr><td><code>search_tools</code></td><td>{isEn ? 'Search tools by keyword, category, language' : '按关键词、类别、语言搜索工具'}</td></tr>
+            <tr><td><code>get_tool</code></td><td>{isEn ? 'Get tool details by ID' : '按 ID 获取工具详情'}</td></tr>
+            <tr><td><code>list_guides</code></td><td>{isEn ? 'List all submission guides' : '列出所有投稿攻略'}</td></tr>
+            <tr><td><code>get_guide</code></td><td>{isEn ? 'Get guide with phases, checklist, pitfalls' : '获取攻略详情（阶段、清单、坑位）'}</td></tr>
+            <tr><td><code>get_stats</code></td><td>{isEn ? 'Get collection statistics' : '获取集合统计信息'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cli-cmd-block">
+      <h3>{isEn ? 'Usage Example in Claude Code' : '在 Claude Code 中使用'}</h3>
+      <pre><code>{isEn
+        ? `> Search for papers about manipulation in RA-L 2025
+
+Claude will call search_papers with:
+  query: "manipulation"
+  venue: "RA-L"
+  year: 2025
+
+And return structured paper results with titles,
+abstracts, repo links, and tags.`
+        : `> 搜索 RA-L 2025 中关于 manipulation 的论文
+
+Claude 会调用 search_papers：
+  query: "manipulation"
+  venue: "RA-L"
+  year: 2025
+
+返回结构化的论文结果，包含标题、摘要、
+仓库链接和标签。`}</code></pre>
+    </div>
+  </section>
+
+  <!-- API -->
+  <section class="section reveal">
+    <div class="section-head">
+      <h2>{isEn ? 'JSON API' : 'JSON API 接口'}</h2>
+    </div>
+
+    <p style="color: var(--muted); margin-bottom: 20px;">
+      {isEn
+        ? 'All data is available as static JSON endpoints — no auth required.'
+        : '所有数据都以静态 JSON 端点提供——无需认证。'}
+    </p>
+
+    <div class="cli-flags">
+      <table>
+        <tbody>
+          <tr>
+            <td><code>/api/papers.json</code></td>
+            <td>{isEn ? 'All papers with metadata' : '所有论文及元数据'}</td>
+          </tr>
+          <tr>
+            <td><code>/api/tools.json</code></td>
+            <td>{isEn ? 'All CLI tools' : '所有 CLI 工具'}</td>
+          </tr>
+          <tr>
+            <td><code>/api/guides.json</code></td>
+            <td>{isEn ? 'All submission guides' : '所有投稿攻略'}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <pre><code>{`# Fetch papers
+curl -s https://fly-pigth.github.io/RoboIndex.github.io/api/papers.json | jq '.[0]'
+
+# Count papers by venue
+curl -s .../api/papers.json | jq 'group_by(.venue) | map({venue: .[0].venue, count: length})'`}</code></pre>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .cli-hero-install {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: rgba(17,32,50,0.06);
+    border: 2px solid var(--line);
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 1rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cli-steps {
+    display: grid;
+    gap: 16px;
+  }
+
+  .cli-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(208,219,211,0.86);
+    background: var(--surface-solid);
+  }
+
+  .cli-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .cli-step h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .cli-note {
+    margin: 6px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .cli-cmd-block {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cli-cmd-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .cli-cmd-block h3 {
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 1.05rem;
+    color: var(--primary-strong);
+    margin-bottom: 8px;
+  }
+
+  .cli-cmd-block > p {
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+  }
+
+  pre {
+    margin: 12px 0;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: #1a1a2e;
+    color: #e2e8f0;
+    overflow-x: auto;
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .cli-flags {
+    margin-top: 14px;
+  }
+
+  .cli-flags h4 {
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  .cli-flags table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .cli-flags td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(208,219,211,0.5);
+    vertical-align: top;
+  }
+
+  .cli-flags td:first-child {
+    width: 240px;
+    white-space: nowrap;
+  }
+
+  .cli-flags td code {
+    background: rgba(17,32,50,0.06);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 700px) {
+    .cli-flags td:first-child {
+      width: auto;
+    }
+  }
+</style>

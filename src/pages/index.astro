@@ -5,6 +5,7 @@ import ToolCard from '@/components/ToolCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
 import { base } from '@/utils/base';
+import { fetchAllStats } from '@/utils/github-stats';
 
 const lang: Lang = getLangFromUrl(Astro.url);
 
@@ -12,6 +13,10 @@ const allPapers = await getCollection('papers');
 const latestPapers = allPapers
   .sort((a, b) => b.data.date_added.localeCompare(a.data.date_added))
   .slice(0, 4);
+
+// Fetch GitHub stats for latest papers
+const papersWithRepo = latestPapers.filter((p) => p.data.repo).map((p) => ({ id: p.id, data: { repo: p.data.repo! } }));
+const paperStatsMap = await fetchAllStats(papersWithRepo);
 
 const allGuides = await getCollection('guides');
 
@@ -70,10 +75,9 @@ function lh(path: string): string {
           year={paper.data.year}
           abstract={paper.data.abstract}
           tags={paper.data.tags}
-          preview_image={paper.data.preview_image}
-          preview_video={paper.data.preview_video}
           repo={paper.data.repo}
           lang={lang}
+          stars={paperStatsMap.get(paper.id)?.stars}
         />
       ))}
     </div>

@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PaperCard from '@/components/PaperCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
+import { fetchAllStats } from '@/utils/github-stats';
 
 const lang: Lang = getLangFromUrl(Astro.url);
 
@@ -11,6 +12,10 @@ const papers = allPapers.sort((a, b) => b.data.date_added.localeCompare(a.data.d
 
 const venues = [...new Set(papers.flatMap((p) => p.data.venue.split(' / ')))].sort();
 const allTags = [...new Set(papers.flatMap((p) => p.data.tags))].sort();
+
+// Fetch GitHub stats at build time
+const papersWithRepo = papers.filter((p) => p.data.repo).map((p) => ({ id: p.id, data: { repo: p.data.repo! } }));
+const statsMap = await fetchAllStats(papersWithRepo);
 ---
 
 <BaseLayout title={t(lang, 'allPapers')} description={t(lang, 'allPapersDesc')} lang={lang}>
@@ -52,28 +57,30 @@ const allTags = [...new Set(papers.flatMap((p) => p.data.tags))].sort();
     </p>
 
     <div class="card-grid four" id="paper-grid">
-      {papers.map((paper) => (
-        <div
-          class="paper-item"
-          data-title={paper.data.title.toLowerCase()}
-          data-abstract={(paper.data.abstract ?? '').toLowerCase()}
-          data-venue={paper.data.venue}
-          data-tags={paper.data.tags.join(',')}
-        >
-          <PaperCard
-            slug={paper.id}
-            title={paper.data.title}
-            venue={paper.data.venue}
-            year={paper.data.year}
-            abstract={paper.data.abstract}
-            tags={paper.data.tags}
-            preview_image={paper.data.preview_image}
-            preview_video={paper.data.preview_video}
-            repo={paper.data.repo}
-            lang={lang}
-          />
-        </div>
-      ))}
+      {papers.map((paper) => {
+        const stats = statsMap.get(paper.id);
+        return (
+          <div
+            class="paper-item"
+            data-title={paper.data.title.toLowerCase()}
+            data-abstract={(paper.data.abstract ?? '').toLowerCase()}
+            data-venue={paper.data.venue}
+            data-tags={paper.data.tags.join(',')}
+          >
+            <PaperCard
+              slug={paper.id}
+              title={paper.data.title}
+              venue={paper.data.venue}
+              year={paper.data.year}
+              abstract={paper.data.abstract}
+              tags={paper.data.tags}
+              repo={paper.data.repo}
+              lang={lang}
+              stars={stats?.stars}
+            />
+          </div>
+        );
+      })}
     </div>
 
     <p class="no-results" id="no-results" style="display: none;">
