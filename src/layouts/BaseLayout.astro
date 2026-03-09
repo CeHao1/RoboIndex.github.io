@@ -20,6 +20,19 @@ const htmlLang = lang === 'en' ? 'en' : 'zh-CN';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={`${title} | RoboIndex`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+  <meta property="og:site_name" content="RoboIndex" />
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_CN'} />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={`${title} | RoboIndex`} />
+  <meta name="twitter:description" content={description} />
+  <!-- Canonical -->
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
   <title>{title} | RoboIndex</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
