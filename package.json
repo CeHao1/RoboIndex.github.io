@@ -12,12 +12,16 @@
     "build": "astro build",
     "preview": "astro preview",
     "build:cli": "npm run build -w packages/cli",
-    "build:mcp": "npm run build -w packages/mcp-server"
+    "build:mcp": "npm run build -w packages/mcp-server",
+    "validate": "npx tsx scripts/validate-content.ts"
   },
   "dependencies": {
     "astro": "^5.5.0"
   },
   "devDependencies": {
-    "@astrojs/sitemap": "^3.3.0"
+    "@astrojs/sitemap": "^3.3.0",
+    "tsx": "^4.21.0",
+    "yaml": "^2.8.2",
+    "zod": "^3.25.76"
   }
 }
