@@ -4,16 +4,23 @@ import PaperCard from '@/components/PaperCard.astro';
 import { getCollection } from 'astro:content';
 import { t, getLangFromUrl, type Lang } from '@/i18n/index';
 import { base } from '@/utils/base';
+import { fetchGitHubStats, formatNumber } from '@/utils/github-stats';
 
 export async function getStaticPaths() {
   const papers = await getCollection('papers');
-  return papers.map((paper) => ({
-    params: { slug: paper.id },
-    props: { paper },
-  }));
+  const results = await Promise.all(
+    papers.map(async (paper) => {
+      const stats = paper.data.repo ? await fetchGitHubStats(paper.data.repo) : null;
+      return {
+        params: { slug: paper.id },
+        props: { paper, stats },
+      };
+    }),
+  );
+  return results;
 }
 
-const { paper } = Astro.props;
+const { paper, stats } = Astro.props;
 const lang: Lang = getLangFromUrl(Astro.url);
 const d = paper.data;
 
@@ -21,6 +28,13 @@ function lh(path: string): string {
   const b = base(path);
   if (lang === 'en') return `${b}${b.includes('?') ? '&' : '?'}lang=en`;
   return b;
+}
+
+// GitHub OG image for detail page
+let ogImage: string | undefined;
+if (d.repo) {
+  const match = d.repo.match(/github\.com\/([^/]+\/[^/]+)/);
+  if (match) ogImage = `https://opengraph.githubassets.com/1/${match[1]}`;
 }
 
 // Related papers: same venue or overlapping tags
@@ -64,6 +78,16 @@ const related = allPapers
       <p style="color: var(--muted); max-width: 72ch; margin: 12px 0 0;">{d.abstract}</p>
     )}
 
+    {stats && (
+      <div class="tool-detail-stats">
+        <span>&#9733; {formatNumber(stats.stars)}</span>
+        <span>&#128256; {formatNumber(stats.forks)}</span>
+        {stats.lastCommit && (
+          <span>{lang === 'en' ? 'Last commit' : '最近提交'}: {new Date(stats.lastCommit).toISOString().slice(0, 10)}</span>
+        )}
+      </div>
+    )}
+
     <div class="paper-card-tags" style="margin-top: 16px;">
       {d.tags.map((tag) => <span class="tag">{tag}</span>)}
     </div>
@@ -93,11 +117,6 @@ const related = allPapers
   </section>
 
   {(() => {
-    let ogImage: string | undefined;
-    if (!d.preview_video && !d.preview_image && d.repo) {
-      const match = d.repo.match(/github\.com\/([^/]+\/[^/]+)/);
-      if (match) ogImage = `https://opengraph.githubassets.com/1/${match[1]}`;
-    }
     const hasMedia = d.preview_video || d.preview_image || ogImage;
     return hasMedia ? (
       <section class="paper-media reveal" style="margin-top: 26px;">
@@ -142,8 +161,6 @@ const related = allPapers
             year={p.data.year}
             abstract={p.data.abstract}
             tags={p.data.tags}
-            preview_image={p.data.preview_image}
-            preview_video={p.data.preview_video}
             repo={p.data.repo}
             lang={lang}
           />

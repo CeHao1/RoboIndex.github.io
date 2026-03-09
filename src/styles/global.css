@@ -308,13 +308,8 @@ img, video { max-width: 100%; display: block; }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-
-.paper-card-cover img.og-preview {
   object-fit: contain;
   background: #1a1a2e;
-  padding: 0;
 }
 
 .paper-card-fallback {
@@ -890,6 +885,9 @@ img, video { max-width: 100%; display: block; }
   border-color: var(--primary);
   color: var(--primary);
 }
+
+/* Paper card stats */
+.paper-card-stats { display: flex; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
 
 /* Tool card stats */
 .tool-card-stats { display: flex; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }

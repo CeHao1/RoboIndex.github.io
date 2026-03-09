@@ -94,6 +94,9 @@ const translations = {
     sortName: '按名称 A-Z',
     sortStars: '按 Stars',
     filterByLanguage: '按语言筛选',
+    cliTutorial: 'CLI 使用教程',
+    cliTutorialDesc: 'RoboIndex 命令行工具完整使用指南——从安装到高级用法。',
+    navCli: 'CLI',
   },
   en: {
     siteTitle: 'RoboIndex',
@@ -188,6 +191,9 @@ const translations = {
     sortName: 'Name A-Z',
     sortStars: 'Stars',
     filterByLanguage: 'Filter by language',
+    cliTutorial: 'CLI Tutorial',
+    cliTutorialDesc: 'Complete guide to using the RoboIndex CLI — from installation to advanced usage.',
+    navCli: 'CLI',
   },
 } as const;
 
