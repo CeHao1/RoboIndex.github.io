@@ -1,6 +1,8 @@
 # RoboIndex
 
-**Robotics research paper index, CLI tools, and AI skill integrations.**
+> Bilingual robotics research index with submission guides, curated tools, and AI-native access (CLI + MCP).
+
+**Open-source knowledge infrastructure for the robotics research community.**
 
 Site: [fly-pigth.github.io/RoboIndex.github.io](https://fly-pigth.github.io/RoboIndex.github.io/)
 
@@ -16,7 +18,7 @@ Site: [fly-pigth.github.io/RoboIndex.github.io](https://fly-pigth.github.io/Robo
 ## RoboIndex CLI
 
 ```bash
-npm install -g roboindex
+npm install -g @roboindex/cli
 ```
 
 ```bash
@@ -75,7 +77,7 @@ src/
   components/          # Astro components
   i18n/                # bilingual translations (zh/en)
 packages/
-  cli/                 # roboindex npm CLI
+  cli/                 # @roboindex/cli npm package
   mcp-server/          # @roboindex/mcp-server
   shared/              # shared types and API client
   openclaw-skill/      # OpenClaw skill manifest
@@ -105,4 +107,4 @@ RA-L submission guide content by Ce Hao (updated 2026-02-18). Please retain attr
 
 ## License
 
-MIT
+[MIT](LICENSE) — see [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
